@@ -21,3 +21,14 @@ header,.chapter{color:#123f72}.chapter small{color:#13589f}.entry p{color:#30445
 .suppnav{padding:16px 6vw;background:#fffef9}
 @media(max-width:1000px){.profile{grid-template-columns:1fr}.profilecover{max-width:520px;margin:auto}header nav{display:none}.chapternav{grid-template-columns:repeat(2,1fr)}.chapternav a{padding:11px 0}.profile{padding:24px 6vw}.profile h1{font-size:30px}.profile h2,.profile h3{font-size:18px}.profile p{font-size:15px;line-height:1.72;margin:6px 0 12px}.profilecover img{max-height:180px;width:auto;max-width:100%;object-fit:contain}.profile .btn{font-size:14px}.profile article{font-size:14px}}
 @media(max-width:620px){.profilecover{display:none}.profile article{font-size:13px}.chapter{padding-top:10px}}
+#company .inset{background:#edf5fc;border-left:3px solid #206ab1;padding:22px 26px;margin:20px 0;color:#17395b;display:flow-root}
+.inset strong,.scene strong{font-size:18px;color:#084c91}
+.inset h3,.inset p,.scene p{margin:0 0 12px}.inset p:last-child,.scene p{margin-bottom:0}
+.inset a{color:#0754ab;text-decoration:underline}
+.inset img{float:right;width:34%;max-height:210px;margin:0 0 10px 24px;border-radius:4px;object-fit:contain}
+.street{position:relative;margin:16px 0}.street img{height:clamp(180px,24vw,330px);object-position:center 40%}
+.street figcaption{position:absolute;bottom:0;color:white;background:linear-gradient(transparent,#042145de);width:100%;padding:40px 20px 16px;font-size:22px;font-weight:bold}
+.scene{padding:18px 0 30px}.scene>a:first-child{display:grid;grid-template-columns:35% 1fr;gap:20px;align-items:center;background:#eff6fb;padding:18px}.scene>a:first-child img{max-height:195px;object-fit:contain}
+.scene .news{padding:18px 0;font-size:15px}.scene .news h3{font-size:18px}.scene .news p{margin:6px 0}
+#brochures,footer{background:#eef5fb;color:#133b66}#brochures small{color:#285682}#brochures .btn,#company .btn,footer .btn{background:#0956ac;color:white}footer{background:#103762;color:white}
+@media(max-width:620px){#company .inset{padding:16px}.inset img{width:100%;float:none;margin:0 0 12px}.scene>a:first-child{display:block}.scene>a:first-child img{margin-bottom:14px}.entry img{max-width:100%;max-height:205px;object-fit:contain}.scene .news img{max-height:125px}.street figcaption{font-size:18px}}
