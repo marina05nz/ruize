@@ -5,7 +5,7 @@
 <header><a href="../#brochures">← 全部宣传册</a><strong></strong><a id="pdf" download>下载原件 ↓</a></header>
 <main><img id="sheet" alt="宣传册内页"></main>
 <footer><button id="prev">上一页</button><select aria-label="选择页码"></select><button id="next">下一页</button></footer>
-<script src="books.js"></script><script>
+<script src="books.js?v=40"></script><script>
 const [key,title,count,size,file]=books.find(b=>b[0]===location.search.slice(1))||books[0];
 document.title=document.querySelector('strong').textContent=title;
 const pdf=document.querySelector('#pdf'),pic=document.querySelector('#sheet'),list=document.querySelector('select'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
