@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宣传册在线阅读</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff;background:#112f29;font:15px system-ui}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4vw;background:#073e33}a{color:#ffdc9c;white-space:nowrap;text-decoration:none}strong{text-align:center;font-size:16px}footer{position:sticky;bottom:0;justify-content:center}button,select{cursor:pointer;background:#f9f6e8;color:#073e33;font:bold 15px system-ui;border:0;border-radius:5px;padding:10px 15px}button:disabled{opacity:.4}main{display:grid;place-items:center;min-height:calc(100dvh - 130px)}img{display:block;width:100%;max-height:calc(100dvh - 135px);object-fit:contain;cursor:zoom-in}img.big{width:auto;max-width:none;max-height:none;cursor:zoom-out}main:has(.big){display:block;overflow:auto}body:has(.big) footer{position:static}@media(max-width:620px){header{flex-wrap:wrap}strong{order:3;width:100%;font-size:14px}main{min-height:calc(100dvh - 174px)}img{max-height:calc(100dvh - 178px)}button,select{padding:10px}footer{gap:8px}}
+</style>
+<header><a href="../#brochures">← 全部宣传册</a><strong></strong><a id="pdf" download>下载原件 ↓</a></header>
+<main><img id="sheet" alt="宣传册内页"></main>
+<footer><button id="prev">上一页</button><select aria-label="选择页码"></select><button id="next">下一页</button></footer>
+<script src="books.js"></script><script>
+const [key,title,count,size,file]=books.find(b=>b[0]===location.search.slice(1))||books[0];
+document.title=document.querySelector('strong').textContent=title;
+const pdf=document.querySelector('#pdf'),pic=document.querySelector('#sheet'),list=document.querySelector('select'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+pdf.href=key+'.pdf';pdf.download=file;
+for(let i=1;i<=count;i++)list.add(new Option(i+' / '+count,i));
+let page=1;
+function go(n){page=Math.min(count,Math.max(1,parseInt(n)||1));list.value=page;prev.disabled=page===1;next.disabled=page===count;pic.className='';pic.alt=title+' 第'+page+'页';pic.src=key+'/'+page+'.webp';history.replaceState(null,'','#'+page);scrollTo(0,0)}
+go(location.hash.slice(1));prev.onclick=()=>go(page-1);next.onclick=()=>go(page+1);list.onchange=()=>go(list.value);pic.onclick=()=>pic.classList.toggle('big');
+document.onkeydown=e=>{if(e.target===list)return;if(e.key==='ArrowLeft')go(page-1);if(e.key==='ArrowRight')go(page+1)};
+let x,y;pic.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};pic.ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(!pic.className&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)&&e.touches.length===0)go(page+Math.sign(dx))};
+</script></html>
