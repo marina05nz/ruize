@@ -1,23 +1,130 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宣传册在线阅读</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#fff;background:#112f29;font:15px system-ui}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4vw;background:#073e33}a{color:#ffdc9c;white-space:nowrap;text-decoration:none}strong{text-align:center;font-size:16px}footer{position:sticky;bottom:0;justify-content:center}button,select{cursor:pointer;background:#f9f6e8;color:#073e33;font:bold 15px system-ui;border:0;border-radius:5px;padding:10px 15px}button:disabled{opacity:.4}main{display:grid;place-items:center;min-height:calc(100dvh - 130px)}img{display:block;width:100%;max-height:calc(100dvh - 135px);object-fit:contain;cursor:zoom-in}img.big{width:auto;max-width:none;max-height:none;cursor:zoom-out}main:has(.big){display:block;overflow:auto}body:has(.big) footer{position:static}@media(max-width:620px){header{flex-wrap:wrap}strong{order:3;width:100%;font-size:14px}main{min-height:calc(100dvh - 174px)}img{max-height:calc(100dvh - 178px)}button,select{padding:10px}footer{gap:8px}}
-body.ed{background:#eaf2fa}.ed header,.ed footer{background:#083a78}.ed a{color:white}.ed button,.ed select{color:#083a78;background:white}.ed nav{display:flex;justify-content:center;gap:5px;padding:7px 0}.ed nav button{font-size:14px;padding:7px}.ed main{min-height:calc(100dvh - 223px)}.ed img:not(.big){max-height:calc(100dvh - 225px)}</style>
+body.ed{background:#eaf2fa}.ed header,.ed footer{background:#083a78}.ed a{color:white}.ed button,.ed select{color:#083a78;background:white}.ed nav{display:flex;justify-content:center;gap:5px;padding:7px 0}.ed nav button{font-size:14px;padding:7px}.ed main{min-height:calc(100dvh - 223px)}.ed img:not(.big){max-height:calc(100dvh - 225px)}body.latest{background:#e9eff5;color:#172f49;display:flex;flex-direction:column;min-height:100dvh}
+.latest header,.latest footer{color:#fff;background:#0b2c52;padding:13px clamp(15px,4vw,72px)}
+.latest header a{font-size:14px}
+.latest header strong{font-weight:600;letter-spacing:.03em}
+.latest nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;justify-content:center;padding:9px;background:#fff;border-bottom:1px solid #c7d9e9}
+.latest nav span{display:flex;gap:4px}
+.latest nav button{padding:7px 11px;border-radius:2px;background:none;color:#3a5774;font-size:14px;font-weight:500}
+.latest nav span+span{border-left:1px solid #bdccda;padding-left:20px}
+.latest nav span+span button{color:#065295;font-weight:bold}
+.latest nav button:is(:hover,[aria-current]){background:#e5f1fc;color:#074d8c}
+.latest main{min-height:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px 0}
+.latest main img:not(.big){height:auto;max-height:none;aspect-ratio:1684/1190;width:min(96vw,calc((100dvh - 204px)*1.414));box-shadow:0 7px 21px #102d521b;background:#fff}
+.latest main:has(.big){display:block;overflow:auto;max-width:100vw}
+.latest footer{gap:10px;padding-block:10px;bottom:0;z-index:2}
+.latest footer button,.latest footer select{font-size:14px;background:#fff;color:#0b2c52;padding:9px 14px}
+.latest .big+#words{display:none}
+.latest footer #toggle{background:transparent;border:1px solid #65809d;color:white}
+#words{width:min(100%,720px);font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif;margin:20px auto;background:white;padding:25px 7vw 31px}
+#words[hidden]{display:none}
+#words h2{font:700 24px/1.35 "Noto Serif CJK SC","Songti SC",serif;margin:0 0 15px;color:#0b2c52}
+#words h3{font-size:17px;line-height:1.45;color:#075aab;margin:1.2em 0 5px}
+#words p{margin:0 0 10px}
+#words a{color:#075aab;display:block;padding:12px 0;white-space:normal;border-top:1px solid #ccd9e9;text-decoration:none}
+#words small{display:block;margin-top:13px;color:#546e86}
+.latest a:hover{text-decoration:underline}
+.latest button:focus-visible,.latest a:focus-visible{outline:3px solid #d9a354;outline-offset:1px}
+@media(max-width:850px){
+.latest nav{gap:0;padding:6px}
+.latest nav span{width:100%;justify-content:center}
+.latest nav span+span{border:0;padding:0}
+.latest nav button{font-size:14px;padding:7px 9px;white-space:nowrap}
+.latest main img:not(.big){width:100%;height:auto;max-height:none}
+.latest main{padding:0;justify-content:flex-start}
+.latest footer{gap:6px;padding:9px 6px calc(9px + env(safe-area-inset-bottom,0px))}
+.latest footer button,.latest footer select{font-size:13px;padding:9px 10px}
+#words{margin:9px auto 0}
+}
+@media(max-width:380px){.latest nav button{font-size:13px;padding:8px 6px}.latest footer button,.latest footer select{font-size:12.5px;padding:8px 6px}}
+@media(max-height:520px) and (orientation:landscape){
+.latest header,.latest nav{display:none}
+.latest main{align-items:center;justify-content:center}
+.latest main img:not(.big){width:min(100%,calc((100dvh - 66px)*1.414))}
+.latest footer button,.latest footer select{padding:6px 10px}
+}
+</style>
 <header><a href="../#brochures">← 全部宣传册</a><strong></strong><a id="pdf" download>下载原件 ↓</a></header>
 <main><img id="sheet" alt="宣传册内页"></main>
 <footer><button id="prev">上一页</button><select aria-label="选择页码"></select><button id="next">下一页</button></footer>
-<script src="books.js?v=44"></script><script>
-const [key,title,count,size,file]=books.find(b=>b[0]===({'?ruize-plus':'ruize44','?ruize40':'ruize-plus'}[location.search]||location.search.slice(1)))||books[0];
+<script src="books.js?v=48"></script><script>
+const [key,title,count,size,file]=books.find(b=>b[0]===({'?ruize-plus':'ruize48','?ruize40':'ruize-plus'}[location.search]||location.search.slice(1)))||books[0];
 document.title=document.querySelector('strong').textContent=title;
 const pdf=document.querySelector('#pdf'),pic=document.querySelector('#sheet'),list=document.querySelector('select'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
 pdf.href=key+'.pdf';pdf.download=file;
 for(let i=1;i<=count;i++)list.add(new Option(i+' / '+count,i));
-if(key==='ruize44'){
-document.body.className='ed';pdf.textContent='下载 PDF ↓';
-let nav=document.createElement('nav');document.querySelector('header').after(nav);
-['企业介绍','平台展示','项目案例','管理方案'].forEach((v,i)=>{let el=document.createElement('button');el.textContent=v;el.onclick=()=>go([3,9,17,28][i]);nav.append(el)})}
-let page=1;
-function go(n){page=Math.min(count,Math.max(1,parseInt(n)||1));list.value=page;prev.disabled=page===1;next.disabled=page===count;pic.className='';pic.alt=title+' 第'+page+'页';pic.src=key+'/'+page+'.webp';history.replaceState(null,'','#'+page);scrollTo(0,0)}
-go(location.hash.slice(1));prev.onclick=()=>go(page-1);next.onclick=()=>go(page+1);list.onchange=()=>go(list.value);pic.onclick=()=>pic.classList.toggle('big');
+const latest=key==='ruize48';
+let page=1, words, showText=matchMedia('(max-width: 850px) and (orientation:portrait)').matches, toggle;
+if (latest || key==='ruize44'){
+  document.body.className=latest?'ed latest':'ed';
+  pdf.textContent='下载 PDF ↓';
+  const nav=document.createElement('nav');
+  nav.setAttribute('aria-label','宣传册导览');
+  document.querySelector('header').after(nav);
+  function addGroup(titles,nums) {
+    const group=latest?document.createElement('span'):nav;
+    if(latest)nav.append(group);
+    titles.forEach((title,i)=>{
+      const el=document.createElement('button');
+      el.textContent=title;
+      el.dataset.number=nums[i]; el.onclick=()=>go(nums[i]);
+      group.append(el);
+    });
+  }
+  addGroup(['企业介绍','平台展示','项目案例','管理方案'],latest?[3,10,18,30]:[3,9,17,28]);
+  if(latest){
+    addGroup(['金牌团队建设','智慧化管理','核心竞争力'],[8,31,48]);
+    words=document.createElement('article');words.id='words';words.lang='zh-CN';words.hidden=true;
+    words.setAttribute('aria-label','本页正文');pic.after(words);
+    toggle=document.createElement('button');toggle.hidden=true;toggle.id='toggle';
+    toggle.setAttribute('aria-controls','words');
+    next.after(toggle);
+    toggle.onclick=()=>{
+      showText=!showText;pic.className='';renderText();
+      if(showText)words.scrollIntoView({block:'start'});else scrollTo(0,0);
+    };
+    const script=document.createElement('script');
+    script.src='body48.js';script.onload=()=>{toggle.hidden=false;renderText()};
+    document.head.append(script);
+  }
+}
+function renderText(){
+  if(!latest || typeof mobileText==='undefined')return;
+  const data=mobileText[page-1];
+  words.replaceChildren();
+  for(const [tag,s,href] of data){
+    const el=document.createElement(tag);
+    el.textContent=s;
+    if(tag==='a'){
+      if(/^[0-9]+$/.test(href)){
+        el.href='#'+href;
+        el.onclick=e=>{e.preventDefault();go(+href)};
+      }else el.href=href;
+    }
+    words.append(el);
+  }
+  pic.alt='第 '+page+' 页 · '+data[0][1];document.title=data[0][1]+'｜睿泽企业简介';
+  words.hidden=!showText;toggle.textContent=showText?'收起正文':'阅读正文';
+  toggle.setAttribute('aria-expanded',String(showText));
+}
+function go(n){
+  page=Math.max(1,Math.min(count,parseInt(n,10)||1));
+  list.value=page;prev.disabled=page===1;next.disabled=page===count;
+  pic.className='';pic.alt=title+' 第'+page+'页';pic.src=key+'/'+page+'.webp';
+  if(latest){
+    const current=[8,31,48].includes(page)?page:page>=47?0:page>=30?30:page>=18?18:page>=10?10:page>=3?3:0;
+    document.querySelectorAll('nav button').forEach(el=>{
+      if(+el.dataset.number===current)el.setAttribute('aria-current','page');
+      else el.removeAttribute('aria-current');
+    });
+    renderText();
+  }
+  history.replaceState(null,'','#'+page);scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1));prev.onclick=()=>go(page-1);next.onclick=()=>go(page+1);list.onchange=()=>go(list.value);pic.onclick=()=>{pic.classList.toggle('big');if(!pic.className)pic.parentElement.scrollLeft=0};
 document.onkeydown=e=>{if(e.target===list)return;if(e.key==='ArrowLeft')go(page-1);if(e.key==='ArrowRight')go(page+1)};
-let x,y;pic.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};pic.ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(!pic.className&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)&&e.touches.length===0)go(page+Math.sign(dx))};
+let x,y;pic.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};pic.ontouchend=e=>{let dx=x-e.changedTouches[0].clientX;if(e.changedTouches.length===1 && !pic.className&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)&&e.touches.length===0)go(page+Math.sign(dx))};
 </script></html>
